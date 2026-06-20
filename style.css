@@ -1,68 +1,90 @@
 body{
-    margin:0;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    min-height:100vh;
-    background:linear-gradient(
-        135deg,
-        #141e30,
-        #243b55
-    );
-    color:white;
-    font-family:sans-serif;
-  }
-  
-  .container{
-    text-align:center;
-    width:90%;
-    max-width:600px;
-  }
-  
-  h1{
-    margin-bottom:20px;
-  }
-  
-  .stats{
-    display:flex;
-    justify-content:space-between;
-    margin-bottom:20px;
-    font-size:1.1rem;
-  }
-  
+  margin:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+  background:linear-gradient(
+      135deg,
+      #141e30,
+      #243b55
+  );
+  color:white;
+  font-family:sans-serif;
+  padding:20px;
+}
+
+.container{
+  text-align:center;
+  width:100%;
+  max-width:650px;
+}
+
+h1{
+  margin-bottom:20px;
+}
+
+.stats{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:20px;
+  font-size:1.1rem;
+}
+
+#game-area{
+  height:250px;
+  margin:20px 0;
+  border-radius:20px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:2rem;
+  background:#e74c3c;
+  transition:all .3s ease;
+  box-shadow:0 0 20px rgba(0,0,0,.4);
+  cursor:pointer;
+}
+
+.buttons{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+button{
+  padding:12px 25px;
+  font-size:18px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+button:hover{
+  transform:translateY(-2px);
+}
+
+#results{
+  margin-top:20px;
+  font-size:1.2rem;
+  line-height:1.8;
+  min-height:50px;
+}
+
+@media(max-width:600px){
+
   #game-area{
-    height:250px;
-    margin:20px 0;
-    border-radius:20px;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    font-size:2rem;
-    background:#e74c3c;
-    transition:all .3s ease;
-    box-shadow:0 0 20px rgba(0,0,0,.4);
-    cursor:pointer;
+      height:200px;
+      font-size:1.5rem;
   }
-  
-  #game-area.ready{
-    background:#2ecc71;
-    transform:scale(1.05);
+
+  .stats{
+      justify-content:center;
   }
-  
+
   button{
-    padding:12px 30px;
-    font-size:18px;
-    border:none;
-    border-radius:10px;
-    cursor:pointer;
+      width:100%;
   }
-  
-  button:hover{
-    transform:translateY(-2px);
-  }
-  
-  #results{
-    margin-top:20px;
-    font-size:1.2rem;
-    line-height:1.8;
-  }
+}

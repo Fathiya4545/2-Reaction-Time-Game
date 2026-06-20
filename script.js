@@ -1,67 +1,123 @@
 
 const gameArea = document.getElementById("game-area");
 const startBtn = document.getElementById("start-btn");
+const restartBtn = document.getElementById("restart-btn");
+
 const roundText = document.getElementById("round");
 const bestText = document.getElementById("best");
+const scoreText = document.getElementById("score");
 const result = document.getElementById("results");
 
 let startTime;
 let timeoutId;
 let waiting = false;
+let round = 1;
+let score = 0;
+const maxRounds = 5;
+let gameActive = false;
 
-// Best Score
-let bestScore = localStorage.getItem("bestReaction") || null;
+let bestScore = localStorage.getItem("bestReaction");
 
-if (bestScore) {
+if(bestScore){
     bestText.textContent = bestScore;
 }
 
-startBtn.addEventListener("click", () => {
+function startRound(){
 
-    result.textContent = "";
+    if(round > maxRounds){
 
-    gameArea.style.background = "red";
+        result.innerHTML =
+        `🏆 You Win!<br>
+         Final Score: ${score}/${maxRounds}`;
+
+        gameArea.style.background = "#3498db";
+        gameArea.textContent = "Game Complete";
+
+        gameActive = false;
+        return;
+    }
+
+    roundText.textContent = round;
+
+    gameArea.style.background = "#e74c3c";
     gameArea.textContent = "Wait for Green...";
 
     waiting = true;
 
-    const randomDelay = Math.floor(Math.random() * 4000) + 1000;
+    const randomDelay =
+    Math.floor(Math.random()*4000)+1000;
 
     timeoutId = setTimeout(() => {
 
-        gameArea.style.background = "green";
+        gameArea.style.background = "#2ecc71";
         gameArea.textContent = "CLICK NOW!";
 
         startTime = Date.now();
         waiting = false;
 
     }, randomDelay);
+}
 
+startBtn.addEventListener("click", () => {
+
+    if(gameActive) return;
+
+    gameActive = true;
+    result.textContent = "";
+
+    startRound();
+});
+
+restartBtn.addEventListener("click", () => {
+
+    clearTimeout(timeoutId);
+
+    round = 1;
+    score = 0;
+
+    scoreText.textContent = score;
+    roundText.textContent = round;
+
+    result.textContent = "";
+    gameArea.textContent = "Press Start";
+    gameArea.style.background = "#e74c3c";
+
+    gameActive = false;
 });
 
 gameArea.addEventListener("click", () => {
 
-    if (waiting) {
+    if(!gameActive) return;
+
+    if(waiting){
 
         clearTimeout(timeoutId);
 
-        result.textContent = "❌ Too Early! Try Again.";
+        result.innerHTML =
+        "❌ You Lost!<br>Clicked too early.";
 
-        gameArea.style.background = "red";
-        gameArea.textContent = "Click Start Again";
+        gameArea.textContent =
+        "Too Early!";
 
-        waiting = false;
+        gameArea.style.background =
+        "#c0392b";
 
+        gameActive = false;
         return;
     }
 
-    if (gameArea.style.background === "green") {
+    if(gameArea.textContent === "CLICK NOW!"){
 
-        const reactionTime = Date.now() - startTime;
+        const reactionTime =
+        Date.now() - startTime;
 
-        // Update Best Score
-        if (!bestScore || reactionTime < bestScore) {
+        score++;
+        scoreText.textContent = score;
 
+        if(
+            !bestScore ||
+            reactionTime < bestScore
+        ){
             bestScore = reactionTime;
 
             localStorage.setItem(
@@ -69,16 +125,17 @@ gameArea.addEventListener("click", () => {
                 reactionTime
             );
 
-            bestText.textContent = reactionTime;
+            bestText.textContent =
+            reactionTime;
         }
 
-        result.textContent =
-            `⚡ Your Reaction Time: ${reactionTime} ms`;
+        result.innerHTML =
+        `⚡ Round ${round}: ${reactionTime} ms`;
 
-        gameArea.style.background = "blue";
-        gameArea.textContent = "Game Over";
+        round++;
 
-        startBtn.textContent = "Play Again";
+        setTimeout(() => {
+            startRound();
+        }, 1000);
     }
-
 });
